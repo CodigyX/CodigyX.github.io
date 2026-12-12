@@ -15,8 +15,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261126">
-  <link rel="stylesheet" href="metro.css?v=20261126">
+  <link rel="stylesheet" href="styles.css?v=20261212">
+  <link rel="stylesheet" href="metro.css?v=20261212">
   <script>
     // Aplica el tema antes de pintar para evitar parpadeo
     (function () {
@@ -310,26 +310,80 @@
             </ul>
           </article>
 
-          <article class="project project--featured reveal" data-line="db">
-            <div class="project__top">
-              <span class="project__line" data-es="Línea 2" data-en="Line 2">Línea 2</span>
-              <span class="badge badge--wip"><span data-es="En desarrollo" data-en="In progress">En
-                  desarrollo</span></span>
-              <span class="project__kind" data-es="Proyecto personal" data-en="Personal project">Proyecto
-                personal</span>
+          <article class="project project--showcase reveal" data-line="db" id="spendify">
+            <div class="showcase">
+              <div class="showcase__info">
+                <div class="project__top">
+                  <span class="project__line" data-es="Línea 2" data-en="Line 2">Línea 2</span>
+                  <span class="badge badge--wip"><span data-es="En desarrollo" data-en="In progress">En
+                      desarrollo</span></span>
+                  <span class="project__kind" data-es="Proyecto personal" data-en="Personal project">Proyecto
+                    personal</span>
+                </div>
+                <h3>Spendify</h3>
+                <p class="showcase__subtitle" data-es="Finanzas personales para web y Android"
+                  data-en="Personal finance for web and Android">Finanzas personales para web y Android</p>
+                <p
+                  data-es="Registra tus gastos, controla cuánto te queda por categoría y aparta dinero para tus metas."
+                  data-en="Track your spending, see how much is left in each category and set money aside for your goals.">
+                  Registra tus gastos, controla cuánto te queda por categoría y aparta dinero para tus metas.</p>
+                <p class="showcase__stack">Flutter · Java · Spring Boot · PostgreSQL</p>
+                <div class="showcase__cta">
+                  <a class="btn btn--primary" href="https://spendify-ibri.onrender.com" target="_blank"
+                    rel="noopener" data-es="Probar demo ↗" data-en="Try the demo ↗">Probar demo ↗</a>
+                  <p class="showcase__note"
+                    data-es="Si la demo está en reposo, puede tardar unos dos minutos en abrir."
+                    data-en="If the demo is idle, it can take about two minutes to open.">Si la demo está en reposo,
+                    puede tardar unos dos minutos en abrir.</p>
+                </div>
+              </div>
+
+              <div class="gallery" data-gallery>
+                <div class="gallery__bar">
+                  <span class="gallery__label" id="galleryDeviceLabel" data-es="Dispositivo"
+                    data-en="Device">Dispositivo</span>
+                  <div class="gallery__devices" role="group" aria-labelledby="galleryDeviceLabel">
+                    <button type="button" class="gallery__device" data-device="desktop" aria-pressed="true"
+                      data-es="Escritorio" data-en="Desktop">Escritorio</button>
+                    <button type="button" class="gallery__device" data-device="mobile" aria-pressed="false"
+                      data-es="Móvil" data-en="Mobile">Móvil</button>
+                  </div>
+                </div>
+
+                <div class="gallery__tabs" role="tablist" aria-label="Pantallas de Spendify"
+                  data-es-label="Pantallas de Spendify" data-en-label="Spendify screens">
+                  <button type="button" role="tab" id="gTab-inicio" class="gallery__tab" data-screen="inicio"
+                    aria-selected="true" aria-controls="galleryPanel" data-es="Inicio"
+                    data-en="Home">Inicio</button>
+                  <button type="button" role="tab" id="gTab-movimientos" class="gallery__tab"
+                    data-screen="movimientos" aria-selected="false" aria-controls="galleryPanel" tabindex="-1"
+                    data-es="Movimientos" data-en="Transactions">Movimientos</button>
+                  <button type="button" role="tab" id="gTab-presupuestos" class="gallery__tab"
+                    data-screen="presupuestos" aria-selected="false" aria-controls="galleryPanel" tabindex="-1"
+                    data-es="Presupuestos" data-en="Budgets">Presupuestos</button>
+                  <button type="button" role="tab" id="gTab-metas" class="gallery__tab" data-screen="metas"
+                    aria-selected="false" aria-controls="galleryPanel" tabindex="-1" data-es="Metas"
+                    data-en="Goals">Metas</button>
+                </div>
+
+                <div class="gallery__stage" id="galleryPanel" role="tabpanel" aria-labelledby="gTab-inicio"
+                  data-device="desktop">
+                  <div class="gallery__frame">
+                    <div class="gallery__chrome" aria-hidden="true"><span></span><span></span><span></span>
+                      <em>Spendify</em></div>
+                    <a class="gallery__shot" href="img/spendify/escritorio-inicio.webp" target="_blank"
+                      rel="noopener">
+                      <img src="img/spendify/escritorio-inicio.webp" width="1536" height="960" decoding="async"
+                        alt="Inicio de Spendify en escritorio: $10,479.50 disponibles para gastar hoy, una repetición por confirmar y el resumen de diciembre.">
+                    </a>
+                  </div>
+                </div>
+                <p class="gallery__caption" aria-live="polite"
+                  data-es="Lo disponible para gastar hoy, lo que falta confirmar y el resumen del mes."
+                  data-en="What you can spend today, what is still to confirm and the month at a glance.">Lo
+                  disponible para gastar hoy, lo que falta confirmar y el resumen del mes.</p>
+              </div>
             </div>
-            <h3>Spendify V2</h3>
-            <p
-              data-es="Gestor de finanzas personales que reconstruyo desde cero: API con Spring Boot 3 y Java 21, app con Flutter y base de datos PostgreSQL, con pruebas, Docker y despliegue continuo. La demo en vivo se publicará aquí."
-              data-en="Personal finance manager I'm rebuilding from scratch: Spring Boot 3 and Java 21 API, Flutter app and PostgreSQL database, with tests, Docker and continuous deployment. The live demo will be published here.">
-              Gestor de finanzas personales que reconstruyo desde cero: API con Spring Boot 3 y Java 21, app con Flutter
-              y base de datos PostgreSQL, con pruebas, Docker y despliegue continuo. La demo en vivo se publicará
-              aquí.</p>
-            <ul class="tags">
-              <li>Java 21</li><li>Spring Boot 3</li><li>PostgreSQL</li><li>Flutter</li><li>Docker</li><li>GitHub Actions</li>
-            </ul>
-            <p class="project__links"><span class="btn btn--sm btn--disabled" aria-disabled="true"
-                data-es="Demo próximamente" data-en="Demo coming soon">Demo próximamente</span></p>
           </article>
 
           <article class="project reveal" data-line="be">
@@ -489,7 +543,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="main.js?v=20261126"></script>
+  <script src="main.js?v=20261212"></script>
 </body>
 
 </html>

@@ -277,6 +277,70 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .project__kind { font: 500 12px var(--mono); color: var(--muted); }
 .project__links { margin-top: auto; padding-top: 6px; }
 
+/* Proyecto destacado con galería (Spendify) */
+.project--showcase { grid-column: 1 / -1; }
+.project--showcase:hover { transform: none; }
+.showcase { display: grid; gap: 24px; }
+.showcase__info { display: flex; flex-direction: column; gap: 10px; }
+.showcase__info h3 { font-size: 1.6rem; }
+.showcase__subtitle { font-weight: 600; color: var(--text); margin-top: -6px; }
+.showcase__info > p:not(.showcase__subtitle) { color: var(--muted); }
+.showcase__stack { font: 500 13px var(--mono); color: var(--muted); }
+.showcase__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 6px; }
+.showcase__note { font-size: .875rem; color: var(--muted); }
+
+.gallery { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.gallery__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 6px 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-alt);
+}
+.gallery__label { font: 500 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.gallery__devices { display: inline-flex; gap: 4px; }
+.gallery__device,
+.gallery__tab {
+  min-height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 8px;
+  background: none; color: var(--muted); font: 600 14px var(--font); cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.gallery__device:hover,
+.gallery__tab:hover { color: var(--text); }
+.gallery__device[aria-pressed="true"] {
+  background: var(--surface); color: var(--text); border-color: var(--line); box-shadow: var(--shadow);
+}
+.gallery__tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; border-bottom: 1px solid var(--line); }
+.gallery__tab { border-radius: 8px 8px 0 0; padding: 0 6px; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.gallery__tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); background: var(--accent-soft); }
+
+.gallery__stage {
+  display: grid; place-items: center;
+  padding: 20px 16px; border-radius: 12px; background: var(--bg-alt);
+}
+.gallery__frame { width: 100%; overflow: hidden; background: var(--surface); }
+.gallery__shot { display: block; }
+.gallery__shot img { display: block; width: 100%; height: auto; }
+.gallery__shot:focus-visible { outline-offset: -3px; }
+/* Escritorio: ventana de navegador */
+.gallery__stage[data-device="desktop"] .gallery__frame {
+  border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+}
+.gallery__chrome {
+  display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+  border-bottom: 1px solid var(--line); background: var(--bg-alt);
+}
+.gallery__chrome span { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.gallery__chrome em {
+  margin: 0 auto; padding: 1px 14px; border-radius: 6px; background: var(--surface);
+  font: 500 11px var(--mono); font-style: normal; color: var(--muted);
+}
+/* Móvil: teléfono */
+.gallery__stage[data-device="mobile"] .gallery__frame {
+  width: min(300px, 84%); padding: 8px; border-radius: 34px; background: #0f172a;
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); box-shadow: var(--shadow);
+}
+.gallery__stage[data-device="mobile"] .gallery__chrome { display: none; }
+.gallery__stage[data-device="mobile"] .gallery__shot { border-radius: 26px; overflow: hidden; }
+.gallery__caption { font-size: .9rem; color: var(--muted); }
+
 .badge {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line);
@@ -333,7 +397,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .status__dot { animation: none; }
-  .btn, .project { transition: none; }
+  .btn, .project, .gallery__device, .gallery__tab { transition: none; }
+}
+
+@media (max-width: 639px) {
+  .project--showcase { padding: 16px; }
+  .gallery__stage { padding: 12px 8px; }
+  .gallery__stage[data-device="mobile"] .gallery__frame { width: min(300px, 96%); }
+}
+
+@media (max-width: 399px) {
+  .gallery__label { display: none; }
+  .gallery__bar { justify-content: center; padding-left: 6px; }
+}
+
+@media (min-width: 480px) {
+  .gallery__tabs { grid-template-columns: repeat(4, auto); justify-content: start; }
+  .gallery__tab { padding: 0 12px; }
 }
 
 /* ---------- Tableta ---------- */
@@ -370,6 +450,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .projects { grid-template-columns: repeat(6, 1fr); }
   .project { grid-column: span 2; }
   .project--featured { grid-column: span 3; }
+  .project--showcase { grid-column: 1 / -1; padding: 28px; }
+  .showcase { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; align-items: start; }
+  .gallery__stage { padding: 14px; }
+  .showcase__info { position: sticky; top: calc(var(--nav-h) + 24px); }
 
   .section { padding: 88px 0; }
 }
