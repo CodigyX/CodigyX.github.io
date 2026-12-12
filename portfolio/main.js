@@ -59,6 +59,7 @@
     var url = new URL(location.href);
     url.searchParams.set("lang", lang);
     history.replaceState(null, "", url);
+    document.dispatchEvent(new CustomEvent("pf:lang"));
   }
 
   btnLang.addEventListener("click", function () { setLang(lang === "es" ? "en" : "es"); });
@@ -224,6 +225,124 @@
     moveTrain();
   }
 
+  /* ---------- Galería de Spendify: dispositivo y pantalla en un mismo cuadro ---------- */
+  var gallery = document.querySelector("[data-gallery]");
+  if (gallery) {
+    var shots = {
+      inicio: {
+        es: "Lo disponible para gastar hoy, lo que falta confirmar y el resumen del mes.",
+        en: "What you can spend today, what is still to confirm and the month at a glance.",
+        alt: {
+          es: "Inicio de Spendify: $10,479.50 disponibles para gastar hoy, una repetición por confirmar y el resumen de diciembre.",
+          en: "Spendify home: $10,479.50 available to spend today, one recurring item to confirm and the December summary."
+        }
+      },
+      movimientos: {
+        es: "Ingresos y gastos del mes, del más reciente al más antiguo.",
+        en: "The month's income and expenses, newest first.",
+        alt: {
+          es: "Movimientos de diciembre: ingresos por $10,200.00 y gastos por $2,520.50, con cada movimiento y su categoría.",
+          en: "December transactions: $10,200.00 income and $2,520.50 expenses, each with its category."
+        }
+      },
+      presupuestos: {
+        es: "Un límite por categoría y un aviso cuando te acercas.",
+        en: "A limit per category and a heads-up when you get close.",
+        alt: {
+          es: "Presupuestos de diciembre: a Alimentos le quedan $274.50 de $2,000.00 y a Transporte $965.00 de $1,500.00.",
+          en: "December budgets: Food has $274.50 left of $2,000.00 and Transport $965.00 left of $1,500.00."
+        }
+      },
+      metas: {
+        es: "Dinero apartado para cada meta y cuánto falta.",
+        en: "Money set aside for each goal and how much is left.",
+        alt: {
+          es: "Mis metas: Viaje a Oaxaca con $4,500.00 de $12,000.00 y Fondo de emergencia con $3,000.00 de $20,000.00.",
+          en: "My goals: Oaxaca trip at $4,500.00 of $12,000.00 and emergency fund at $3,000.00 of $20,000.00."
+        }
+      }
+    };
+    var devices = { desktop: { file: "escritorio", w: 1536, h: 960 }, mobile: { file: "movil", w: 618, h: 1350 } };
+    var stage = gallery.querySelector(".gallery__stage");
+    var link = gallery.querySelector(".gallery__shot");
+    var img = link.querySelector("img");
+    var caption = gallery.querySelector(".gallery__caption");
+    var tablist = gallery.querySelector('[role="tablist"]');
+    var tabs = Array.prototype.slice.call(gallery.querySelectorAll('[role="tab"]'));
+    var deviceBtns = Array.prototype.slice.call(gallery.querySelectorAll("[data-device]")).filter(function (el) {
+      return el.tagName === "BUTTON";
+    });
+    var state = {
+      device: window.matchMedia("(max-width: 639px)").matches ? "mobile" : "desktop",
+      screen: "inicio"
+    };
+
+    var srcFor = function (device, screen) { return "img/spendify/" + devices[device].file + "-" + screen + ".webp"; };
+
+    var renderGallery = function () {
+      var d = devices[state.device];
+      var src = srcFor(state.device, state.screen);
+      stage.setAttribute("data-device", state.device);
+      if (img.getAttribute("src") !== src) {
+        img.width = d.w; img.height = d.h;
+        img.src = src;
+        link.href = src;
+      }
+      img.alt = shots[state.screen].alt[lang];
+      caption.textContent = shots[state.screen][lang];
+      tablist.setAttribute("aria-label", tablist.getAttribute("data-" + lang + "-label"));
+      deviceBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-device") === state.device));
+      });
+      tabs.forEach(function (t) {
+        var on = t.getAttribute("data-screen") === state.screen;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on) stage.setAttribute("aria-labelledby", t.id);
+      });
+    };
+
+    deviceBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.device = b.getAttribute("data-device");
+        renderGallery();
+      });
+    });
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        state.screen = t.getAttribute("data-screen");
+        renderGallery();
+      });
+      // Flechas, Inicio y Fin mueven entre pestañas (patrón de pestañas de ARIA)
+      t.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next === null) return;
+        e.preventDefault();
+        state.screen = tabs[next].getAttribute("data-screen");
+        renderGallery();
+        tabs[next].focus();
+      });
+    });
+    document.addEventListener("pf:lang", renderGallery);
+
+    // Precarga las demás capturas cuando la galería está por verse (solo archivos del portafolio)
+    var preloadGallery = function () {
+      Object.keys(devices).forEach(function (dv) {
+        Object.keys(shots).forEach(function (sc) { new Image().src = srcFor(dv, sc); });
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      var galleryObserver = new IntersectionObserver(function (entries, obs) {
+        if (entries[0].isIntersecting) { obs.disconnect(); preloadGallery(); }
+      }, { rootMargin: "300px" });
+      galleryObserver.observe(gallery);
+    }
+    renderGallery();
+  }
 
   setLang(lang, { save: false });
 })();

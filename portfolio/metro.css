@@ -167,6 +167,17 @@
   font: 500 12px var(--mono);
 }
 
+/* Galería: la línea del proyecto marca la pantalla activa */
+.metro .gallery__tab[aria-selected="true"] {
+  color: color-mix(in srgb, var(--ln) 72%, var(--text));
+  border-bottom-color: var(--ln);
+  background: color-mix(in srgb, var(--ln) 13%, var(--surface));
+}
+.metro .gallery__device[aria-pressed="true"] { border-color: var(--ln); }
+.metro .gallery__chrome span:nth-child(1) { background: var(--l-be); }
+.metro .gallery__chrome span:nth-child(2) { background: var(--l-db); }
+.metro .gallery__chrome span:nth-child(3) { background: var(--l-fe); }
+
 /* ---------- Stack: leyenda del mapa ---------- */
 .metro .stack__group h3::before {
   content: ""; display: inline-block; width: 28px; height: 8px; margin-right: 10px;
