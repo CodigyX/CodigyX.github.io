@@ -321,6 +321,14 @@ ul { list-style: none; padding: 0; }
 
 .skill-val { color: #444; }
 
+/* CELULAR */
+@media screen and (max-width: 640px) {
+  .resume { padding: 28px 20px; margin-bottom: 0; }
+  .cv-header h1 { font-size: 28px; }
+  .cv-entry-header { flex-wrap: wrap; column-gap: 12px; }
+  .skill-row, .cv-training { flex-direction: column; gap: 0; }
+}
+
 /* PRINT */
 @media print {
   @page { size: Letter; margin: 0.4in; }
