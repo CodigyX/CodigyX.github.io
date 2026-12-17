@@ -342,25 +342,28 @@ ul { list-style: none; padding: 0; }
   .cv-contact i, .cv-link i, .cert-item a i { display: none; }
   .cv-section h2 { letter-spacing: 0; }
   /* Fecha junto al nombre (no al extremo derecho) para que el ATS no la asocie a otra entrada */
-  .cv-entry-header { justify-content: flex-start; gap: 8px; }
+  .cv-entry-header { justify-content: flex-start; gap: 6px; margin-bottom: 0; }
   .cv-entry-header .cv-date::before { content: "· "; }
-  .resume { box-shadow: none; margin: 0; width: auto; padding: 0; }
-  .cv-header { padding-bottom: 10px; margin-bottom: 10px; }
-  .cv-header h1 { font-size: 25px; margin-bottom: 2px; }
-  .cv-title { font-size: 14px; margin-bottom: 7px; }
-  .cv-tags { margin-bottom: 7px; }
-  .cv-contact { font-size: 10.5px; margin-bottom: 2px; }
-  .cv-section { margin-bottom: 6px; padding-bottom: 6px; }
-  .cv-section h2 { font-size: 11.5px; margin-bottom: 5px; padding-bottom: 2px; }
-  .cv-section > p { font-size: 11px; line-height: 1.45; }
-  .cv-entry { margin-bottom: 5px; break-inside: avoid; page-break-inside: avoid; }
-  .cv-org { font-size: 12px; }
-  .cv-role { font-size: 10.5px; margin-bottom: 2px; }
-  .cv-stack { font-size: 10px; margin-bottom: 3px; }
-  .cv-section ul li { font-size: 11px; line-height: 1.34; margin-bottom: 1px; }
-  .skills-grid { gap: 2px; }
-  .skill-row, .cv-training { font-size: 11px; line-height: 1.4; }
-  .cv-training { margin-top: 5px; }
-  .skill-label { min-width: 120px; }
+  .resume { --fs: 12.2px; box-shadow: none; margin: 0; width: auto; padding: 0; }
+  .cv-header { padding-bottom: 7px; margin-bottom: 9px; }
+  .cv-header h1 { font-size: 27px; line-height: 1.15; margin-bottom: 0; }
+  .cv-title { font-size: 14.5px; line-height: 1.3; margin-bottom: 5px; }
+  .cv-tags { margin-bottom: 5px; }
+  .tag { font-size: 10.5px; line-height: 1.3; padding: 1px 9px; }
+  .cv-contact { font-size: 12px; line-height: 1.35; margin-bottom: 0; }
+  .cv-section { margin-bottom: 11px; }
+  .cv-section h2 { font-size: 12.5px; line-height: 1.3; margin-bottom: 4px; padding-bottom: 1px; }
+  .cv-section > p { font-size: var(--fs); line-height: 1.34; }
+  .cv-entry { margin-bottom: 6px; break-inside: avoid; page-break-inside: avoid; }
+  .cv-org { font-size: 13px; line-height: 1.3; }
+  .cv-date { font-size: 11.5px; }
+  .cv-role { font-size: 11.8px; line-height: 1.3; margin-bottom: 0; }
+  .cv-badge { font-size: 10.5px; padding: 0 7px; }
+  .cv-stack { font-size: 11.3px; line-height: 1.35; margin-bottom: 2px; }
+  .cv-section ul li { font-size: var(--fs); line-height: 1.3; margin-bottom: 1px; }
+  .skills-grid { gap: 1px; }
+  .skill-row, .cv-training { font-size: var(--fs); line-height: 1.32; }
+  .cv-section > .cv-training { margin-top: 2px; font-size: 11.2px; gap: 10px; }
+  .cv-section .skill-label { min-width: 118px; }
   .cv-section h2 { break-after: avoid; page-break-after: avoid; }
 }
