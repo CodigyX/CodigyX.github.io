@@ -49,24 +49,25 @@ body {
 
 /* CONTENEDOR */
 .resume {
-  width: 760px;
+  width: min(820px, 100%);
   margin: 0 auto 40px;
   background: #fff;
-  padding: 52px 64px;
+  padding: 48px 60px;
   box-shadow: 0 6px 32px rgba(0,0,0,0.10);
 }
 
 /* ENCABEZADO */
 .cv-header {
   text-align: center;
-  padding-bottom: 22px;
+  padding-bottom: 20px;
   border-bottom: 2px solid #082d7a;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .cv-header h1 {
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 30px;
+  font-size: 34px;
+  line-height: 1.2;
   font-weight: 600;
   color: #082d7a;
   letter-spacing: 0.5px;
@@ -74,9 +75,8 @@ body {
 }
 
 .cv-title {
-  font-size: 16.5px;
+  font-size: 18px;
   color: #444;
-  font-style: italic;
   margin-bottom: 12px;
   letter-spacing: 0.2px;
 }
@@ -91,7 +91,7 @@ body {
 }
 
 .tag {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #082d7a;
   background: #eef2fb;
@@ -105,7 +105,7 @@ body {
 
 /* CONTACTO */
 .cv-contact {
-  font-size: 11.5px;
+  font-size: 13.5px;
   color: #444;
   margin-bottom: 5px;
   display: flex;
@@ -123,32 +123,27 @@ a:hover { text-decoration: underline; }
 
 /* SECCIONES */
 .cv-section {
-  margin-bottom: 22px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid #e2e5ea;
+  margin-bottom: 26px;
 }
 
 .cv-section.last {
-  border-bottom: none;
   margin-bottom: 0;
-  padding-bottom: 0;
 }
 
 .cv-section h2 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 1.4px;
+  letter-spacing: 1px;
   color: #082d7a;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   padding-bottom: 5px;
   border-bottom: 1px solid #c8d0e0;
 }
 
 .cv-section > p {
-  font-size: 12.5px;
-  line-height: 1.62;
+  font-size: 14.5px;
+  line-height: 1.55;
   color: #333;
 }
 
@@ -166,20 +161,19 @@ a:hover { text-decoration: underline; }
 }
 
 .cv-org {
-  font-size: 13px;
+  font-size: 15.5px;
   font-weight: 600;
   color: #111;
 }
 
 .cv-date {
-  font-size: 11px;
-  color: #777;
+  font-size: 13px;
+  color: #666;
   white-space: nowrap;
-  font-style: italic;
 }
 
 .cv-role {
-  font-size: 11.5px;
+  font-size: 13.5px;
   color: #555;
   font-style: italic;
   margin-bottom: 5px;
@@ -198,7 +192,7 @@ a:hover { text-decoration: underline; }
 
 .cv-badge {
   font-style: normal;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #065f46;
   background: #d1fae5;
@@ -210,8 +204,8 @@ a:hover { text-decoration: underline; }
 ul { list-style: none; padding: 0; }
 
 .cv-section ul li {
-  font-size: 12.5px;
-  line-height: 1.7;
+  font-size: 14.5px;
+  line-height: 1.5;
   color: #333;
   padding-left: 14px;
   margin-bottom: 3px;
@@ -229,7 +223,7 @@ ul { list-style: none; padding: 0; }
 
 /* STACK */
 .cv-stack {
-  font-size: 11px;
+  font-size: 13px;
   color: #0369a1;
   font-weight: 600;
   margin-bottom: 6px;
@@ -282,7 +276,7 @@ ul { list-style: none; padding: 0; }
   display: flex;
   gap: 14px;
   margin-top: 10px;
-  font-size: 12.5px;
+  font-size: 14.5px;
   line-height: 1.5;
   color: #444;
 }
@@ -309,17 +303,17 @@ ul { list-style: none; padding: 0; }
 .skills-grid {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
 }
 
 .skill-row {
   display: flex;
-  font-size: 12.5px;
+  font-size: 14.5px;
   line-height: 1.5;
 }
 
 .skill-label {
-  min-width: 130px;
+  min-width: 150px;
   font-weight: 600;
   color: #111;
   flex-shrink: 0;
